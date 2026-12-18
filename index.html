@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신년교사 워크샵 자리 안내</title>
+<meta name="claude:search" content="교사 모임 행사장의 좌석 배치도, 자리 찾기, 행사 순서표를 담은 안내 페이지입니다. 이름표의 QR 코드를 찍으면 강대상 기준으로 자기 테이블과 좌석이 강조되어 보입니다. 원형 테이블 아홉 개가 두 줄로 놓인 행사장 구조도이며, 이름으로 자리를 검색할 수도 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#141a33,#eef1fb);--mute:light-dark(#5b6280,#a8b0cc);
+--blue:#2448c9;--blue2:light-dark(#dfe6fb,#22305f);--seat:light-dark(#b9c6f2,#3a4c8f);--line:light-dark(#e3e7f3,#28325a);
+--hot:#ff8a00;--hero:#2448c9;--heroink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:var(--heroink);padding:22px 16px 18px}
+.w{max-width:1100px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-size:clamp(26px,6vw,44px);line-height:1.1;margin:0;font-weight:900;letter-spacing:-.02em}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+#me{margin-top:16px;background:#fff;color:#141a33;border-radius:16px;padding:14px 18px;display:none}
+#me.on{display:block}
+#me b{display:block;font-size:clamp(26px,7vw,40px);line-height:1.15;font-weight:900;color:var(--hot)}
+#me span{font-size:15px;color:#4a5170;display:block}
+#zoom{max-width:320px;margin:10px auto 0}
+#zoom .st{fill:#c9d3f5}#zoom .sl{fill:#141a33;font-size:18px}#zoom .sl.hot{fill:#fff}#zoom .tl{font-size:30px}
+#zoom .st.hot{fill:var(--hot)}
+#zoom .arr{fill:#5b6280;font-size:14px;font-weight:700;text-anchor:middle}
+main{padding:18px 0 40px}
+svg{width:100%;height:auto;display:block}
+.tbl{fill:var(--blue)}
+.tbl.dim{fill:var(--blue2)}
+.tbl.hot{fill:var(--hot)}
+.tl{fill:#fff;font-weight:900;font-size:28px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tl.dim{fill:var(--mute)}
+.st{fill:var(--seat)}
+.st.hot{fill:var(--hot);stroke:var(--hot);stroke-width:6;stroke-opacity:.35}
+.sl{font-size:17px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.sl.hot{fill:#fff}
+.nm{font-size:12px;text-anchor:middle;fill:var(--mute)}
+.pod{fill:var(--ink)}
+.podl{fill:var(--bg);font-weight:900;font-size:30px;text-anchor:middle;dominant-baseline:central;letter-spacing:.3em}
+.row{fill:var(--mute);font-size:20px;font-weight:700}
+.pulse{animation:p 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes p{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.find{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.find input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.find input:focus{outline:none;border-color:var(--blue)}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:var(--blue2);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#hits{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+#hits a{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--blue2);color:var(--ink);text-decoration:none;font-weight:500}
+h2{font-size:22px;margin:30px 0 10px;font-weight:900}h2 small{font-size:15px;color:var(--mute);font-weight:500;margin-left:6px}
+.jump{margin:0 0 8px}
+#prog{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+#prog li{display:grid;grid-template-columns:7.5em 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);position:relative}
+#prog time{color:var(--mute);font-variant-numeric:tabular-nums;grid-row:span 2}
+#prog b{font-size:17px}#prog span{color:var(--mute);font-size:14px}
+#prog em{grid-column:2;height:4px;border-radius:2px;background:var(--blue);opacity:.5}
+.card a{color:inherit;text-decoration:none}.card small{color:var(--mute)}.card i{font-style:normal;font-size:12px;background:#dff0d0;color:#2d5a12;padding:1px 6px;border-radius:6px}
+.card ul{margin:0;padding-left:1.1em;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card.hot{border-color:var(--hot)}
+.card h3{margin:0 0 4px;font-size:18px}
+.card ol{margin:0;padding-left:1.6em;font-size:15px}
+.card ol li.hot,.card ol li.hot small{color:var(--hot);font-weight:700}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>2027 중등부 신년교사 워크샵</h1>
+<p>강대상을 바라보는 방향 기준 좌석 배치도입니다. QR을 찍거나 이름을 검색하면 자기 자리가 주황색으로 표시됩니다.</p>
+<div id="me" aria-live="polite"><b id="meT"></b><span id="meD"></span><svg id="zoom" viewBox="0 0 300 290" aria-hidden="true"></svg></div>
+</div></header>
+<main><div class="w">
+<nav class="jump"><button type="button" class="ghost" id="toProg">오늘 순서 보기 ↓</button></nav>
+<svg id="map" viewBox="-30 0 1260 900" role="img" aria-label="좌석 배치도"></svg>
+<div class="find">
+<input id="q" type="search" placeholder="이름으로 내 자리 찾기" aria-label="이름 검색" autocomplete="off">
+<button id="clr" class="ghost" type="button">전체 보기</button>
+</div>
+<div id="hits"></div>
+<h2 id="prog-sec">워크샵 순서 <small>17:00 · 사랑홀</small></h2>
+<ol id="prog"></ol>
+<h2>마을별 자리 (교사)</h2>
+<div class="grid" id="list"></div>
+<p class="note" id="foot"></p>
+</div></main>
+<script>
+{
+// 테이블 배치: 앞줄 1~5마을 일직선, 뒷줄 6~9마을은 앞줄 사이, 맨 뒤 오른쪽에 작은 팀장석 2개. 좌석은 아래쪽(강대상을 마주 보는 자리)부터 시계방향.
+const TABLES=[
+ {n:1,x:130,y:290},{n:2,x:365,y:290},{n:3,x:600,y:290},{n:4,x:835,y:290},{n:5,x:1070,y:290},
+ {n:6,x:248,y:530},{n:7,x:483,y:530},{n:8,x:718,y:530},{n:9,x:953,y:530},
+ {n:10,x:835,y:790,label:"팀장석 1",where:"맨 뒤 팀장석 구역 왼쪽"},{n:11,x:1070,y:790,label:"팀장석 2",where:"맨 뒤 팀장석 구역 오른쪽"}
+];
+// 명단: id(이름표 QR), m 마을(0=팀), s 좌석, n 이름, r 맡은 일, new 신입교사
+const ROSTER=[{"id": "t01", "m": 1, "s": 1, "n": "이선미", "r": "마을장", "new": false}, {"id": "t02", "m": 1, "s": 2, "n": "이유림", "r": "1반", "new": false}, {"id": "t03", "m": 1, "s": 3, "n": "김주경", "r": "2반", "new": false}, {"id": "t04", "m": 1, "s": 4, "n": "방에셀", "r": "3반", "new": false}, {"id": "t05", "m": 1, "s": 5, "n": "구은정", "r": "4반", "new": false}, {"id": "t06", "m": 1, "s": 6, "n": "장샘인들", "r": "5반 A", "new": false}, {"id": "t07", "m": 1, "s": 7, "n": "명상훈", "r": "5반 B", "new": false}, {"id": "t08", "m": 1, "s": 8, "n": "이순이", "r": "6반", "new": false}, {"id": "t09", "m": 2, "s": 1, "n": "진석민", "r": "마을장", "new": false}, {"id": "t10", "m": 2, "s": 2, "n": "김태영", "r": "1반", "new": false}, {"id": "t11", "m": 2, "s": 3, "n": "하유진", "r": "2반", "new": true}, {"id": "t12", "m": 2, "s": 4, "n": "이율옥", "r": "3반 A", "new": false}, {"id": "t13", "m": 2, "s": 5, "n": "김은아", "r": "3반 B", "new": false}, {"id": "t14", "m": 2, "s": 6, "n": "김경미", "r": "4반", "new": false}, {"id": "t15", "m": 2, "s": 7, "n": "최규환", "r": "5반", "new": false}, {"id": "t16", "m": 2, "s": 8, "n": "오영진", "r": "6반", "new": false}, {"id": "t17", "m": 3, "s": 1, "n": "조원용", "r": "마을장", "new": false}, {"id": "t18", "m": 3, "s": 2, "n": "장형욱", "r": "1반", "new": true}, {"id": "t19", "m": 3, "s": 3, "n": "황승희", "r": "2반", "new": false}, {"id": "t20", "m": 3, "s": 4, "n": "장영환", "r": "3반", "new": false}, {"id": "t21", "m": 3, "s": 5, "n": "오현주", "r": "4반", "new": false}, {"id": "t22", "m": 3, "s": 6, "n": "원아영", "r": "4반", "new": true}, {"id": "t23", "m": 3, "s": 7, "n": "김혜인", "r": "5반 A", "new": false}, {"id": "t24", "m": 3, "s": 8, "n": "이우철", "r": "5반 B", "new": false}, {"id": "t25", "m": 4, "s": 9, "n": "이미라", "r": "6반", "new": false}, {"id": "t26", "m": 4, "s": 1, "n": "원인규", "r": "마을장", "new": false}, {"id": "t27", "m": 4, "s": 2, "n": "김영완", "r": "1반", "new": true}, {"id": "t28", "m": 4, "s": 3, "n": "곽예진", "r": "2반", "new": true}, {"id": "t29", "m": 4, "s": 4, "n": "정진채", "r": "3반 A", "new": false}, {"id": "t30", "m": 4, "s": 5, "n": "진서영", "r": "3반 B", "new": false}, {"id": "t31", "m": 4, "s": 6, "n": "손영희", "r": "4반", "new": false}, {"id": "t32", "m": 4, "s": 7, "n": "김다혜", "r": "5반", "new": false}, {"id": "t33", "m": 4, "s": 8, "n": "방미옥", "r": "6반", "new": false}, {"id": "t34", "m": 5, "s": 1, "n": "김용현", "r": "마을장", "new": false}, {"id": "t35", "m": 5, "s": 2, "n": "박은주", "r": "5-1반(남)", "new": true}, {"id": "t36", "m": 5, "s": 3, "n": "김정민", "r": "5-2반(여)", "new": false}, {"id": "t37", "m": 5, "s": 4, "n": "윤준호", "r": "3반", "new": false}, {"id": "t38", "m": 5, "s": 5, "n": "민태웅", "r": "4반 A", "new": false}, {"id": "t39", "m": 5, "s": 6, "n": "강우영", "r": "4반 B", "new": false}, {"id": "t40", "m": 5, "s": 7, "n": "이은실", "r": "5반", "new": false}, {"id": "t41", "m": 5, "s": 8, "n": "지선희", "r": "6반", "new": false}, {"id": "t42", "m": 6, "s": 1, "n": "조혜자", "r": "마을장", "new": false}, {"id": "t43", "m": 6, "s": 2, "n": "황일환", "r": "1반", "new": true}, {"id": "t44", "m": 6, "s": 3, "n": "이지희", "r": "2반", "new": true}, {"id": "t45", "m": 6, "s": 4, "n": "이왕희", "r": "3반", "new": false}, {"id": "t46", "m": 6, "s": 5, "n": "신배정", "r": "4반", "new": false}, {"id": "t47", "m": 6, "s": 6, "n": "염기섭", "r": "5반", "new": false}, {"id": "t48", "m": 6, "s": 7, "n": "김은실", "r": "6반", "new": false}, {"id": "t49", "m": 7, "s": 1, "n": "김은희", "r": "마을장", "new": false}, {"id": "t50", "m": 7, "s": 2, "n": "이은미", "r": "1반 A", "new": false}, {"id": "t51", "m": 7, "s": 3, "n": "심선", "r": "1반 B", "new": false}, {"id": "t52", "m": 7, "s": 4, "n": "배신혜", "r": "2반", "new": true}, {"id": "t53", "m": 7, "s": 5, "n": "문성운", "r": "3반", "new": false}, {"id": "t54", "m": 7, "s": 6, "n": "박정필", "r": "4반", "new": false}, {"id": "t55", "m": 7, "s": 7, "n": "최성화", "r": "5반", "new": false}, {"id": "t56", "m": 7, "s": 8, "n": "김현정", "r": "6반", "new": false}, {"id": "t57", "m": 8, "s": 1, "n": "김영곤", "r": "마을장", "new": false}, {"id": "t58", "m": 8, "s": 2, "n": "김나영", "r": "1반", "new": false}, {"id": "t59", "m": 8, "s": 3, "n": "강은실", "r": "2반", "new": false}, {"id": "t60", "m": 8, "s": 4, "n": "임기택", "r": "3반 A", "new": false}, {"id": "t61", "m": 8, "s": 5, "n": "박지영", "r": "3반 B", "new": false}, {"id": "t62", "m": 8, "s": 6, "n": "윤난숙", "r": "4반", "new": false}, {"id": "t63", "m": 8, "s": 7, "n": "박성진", "r": "5반", "new": false}, {"id": "t64", "m": 8, "s": 8, "n": "노은희", "r": "6반", "new": false}, {"id": "t65", "m": 9, "s": 1, "n": "조동욱", "r": "마을장", "new": false}, {"id": "t66", "m": 9, "s": 2, "n": "정에스더", "r": "1반", "new": true}, {"id": "t67", "m": 9, "s": 3, "n": "옥순덕", "r": "2반", "new": false}, {"id": "t68", "m": 9, "s": 4, "n": "허미애", "r": "3반", "new": false}, {"id": "t69", "m": 9, "s": 5, "n": "김미경", "r": "4반", "new": false}, {"id": "t70", "m": 9, "s": 6, "n": "손은정", "r": "5반 A", "new": false}, {"id": "t71", "m": 9, "s": 7, "n": "정성희", "r": "5반 B", "new": false}, {"id": "t72", "m": 9, "s": 8, "n": "김상훈", "r": "6반 A", "new": false}, {"id": "t73", "m": 9, "s": 9, "n": "임창민", "r": "6반 B", "new": false}, {"id": "t74", "m": 11, "s": 6, "n": "정현배", "r": "예배섬김 기획팀장", "new": false}, {"id": "t75", "m": 10, "s": 1, "n": "류지현", "r": "예배섬김 찬양팀장", "new": false}, {"id": "t76", "m": 10, "s": 2, "n": "유원호", "r": "예배섬김 멀티팀장", "new": true}, {"id": "t77", "m": 10, "s": 3, "n": "조서빈", "r": "예배섬김 찬양팀원", "new": false}, {"id": "t78", "m": 11, "s": 1, "n": "김소심", "r": "서무팀 팀원 · 중보기도 팀장", "new": false}, {"id": "t79", "m": 10, "s": 4, "n": "유미연", "r": "새가족 팀장", "new": false}, {"id": "t80", "m": 11, "s": 2, "n": "오문숙", "r": "새가족 팀원 · 데코 팀장", "new": false}, {"id": "t81", "m": 10, "s": 7, "n": "추미숙", "r": "새가족 팀원", "new": false}, {"id": "t82", "m": 10, "s": 5, "n": "윤종필", "r": "행정 팀장", "new": false}, {"id": "t83", "m": 11, "s": 3, "n": "김윤호", "r": "행정 팀원", "new": false}, {"id": "t84", "m": 11, "s": 5, "n": "김숙자", "r": "서무팀 팀장", "new": false}, {"id": "t85", "m": 11, "s": 4, "n": "최은주", "r": "서무팀 팀원", "new": false}, {"id": "t86", "m": 10, "s": 6, "n": "이제훈", "r": "행정 팀원", "new": false}, {"id": "t87", "m": 10, "s": 8, "n": "최연미", "r": "목사님 사모님", "new": false}];
+const PROG=[['~17:00','세팅','교역자 · 부장단'],['17:00','오프닝','양휘석',5],['17:05','시작기도','양휘석',3],['17:08','식사 및 마을별 교제','조용호',47],['17:55','레크리에이션','정다워',25],['18:20','사역 브리핑','양휘석',30],['18:50','겨울수련회 브리핑','양휘석',10],['19:00','간증 1','김정민',5],['19:05','간증 2','이왕희',5],['19:10','소개','교역자 · 부장단 · 마을장 · 팀장 · 신입교사',10],['19:20','클로징','김재우',5],['19:25','합심기도 및 마침기도','양휘석',5]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const who=(m,s)=>ROSTER.find(r=>r.m===m&&r.s===s);
+const cnt=n=>ROSTER.filter(r=>r.m===n).length||8;
+const tn=n=>{const t=TABLES.find(o=>o.n===n);return t&&t.label||n+'마을'};
+const pos=t=>{if(t.label)return `강대상을 바라보고 ${t.where} 팀장 테이블`;const front=t.y<400,row=TABLES.filter(o=>!o.label&&(o.y<400)===front),i=row.indexOf(t)+1;
+ return `강대상을 바라보고 ${front?'앞줄':'뒷줄'} 왼쪽에서 ${i}번째 테이블`};
+const seatXY=(t,s)=>{const a=(90+(s-1)*360/cnt(t.n))*Math.PI/180;const R=t.label?64:82;return [t.x+R*Math.cos(a),t.y+R*Math.sin(a)]};
+
+const svg=document.getElementById('map');
+function draw(m,s){
+ let h=`<rect class="pod" x="460" y="30" width="280" height="90" rx="14"/><text class="podl" x="600" y="75">강대상</text>
+ <text class="row" x="-20" y="170">앞줄</text><text class="row" x="-20" y="430">뒷줄</text>
+ <rect x="720" y="680" width="465" height="200" rx="20" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="8 8" stroke-width="2"/><text class="row" x="740" y="710">팀장석</text>`;
+ for(const t of TABLES){
+  const hotT=m===t.n,dim=m&&!hotT;
+  for(let k=1;k<=cnt(t.n);k++){
+   const [x,y]=seatXY(t,k),hot=hotT&&s===k;
+   h+=`<circle class="st${hot?' hot pulse':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${t.label?(hot?16:12):(hot?19:15)}"/>
+   <text class="sl${hot?' hot':''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}"${t.label?' style="font-size:13px"':''}>${k}</text>`;
+  }
+  h+=`<circle class="tbl${hotT?' hot':dim?' dim':''}" cx="${t.x}" cy="${t.y}" r="${t.label?38:52}"/>
+  <text class="tl${dim?' dim':''}" x="${t.x}" y="${t.y}"${t.label?' style="font-size:15px"':''}>${tn(t.n)}</text>`;
+ }
+ svg.innerHTML=h;
+}
+
+function zoomDraw(t,s){
+ const z={x:150,y:150};let h=`<text class="arr" x="150" y="16">▲ 강대상 방향</text>`;
+ const N=cnt(t.n);for(let k=1;k<=N;k++){const a=(90+(k-1)*360/N)*Math.PI/180,x=z.x+100*Math.cos(a),y=z.y+100*Math.sin(a),hot=s===k;
+  h+=`<circle class="st${hot?' hot pulse':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot?24:19}"/><text class="sl${hot?' hot':''}" x="${x.toFixed(1)}" y="${y.toFixed(1)}">${k}</text>`}
+ h+=`<circle class="tbl hot" cx="150" cy="150" r="62"/><text class="tl" x="150" y="150"${t.label?' style="font-size:24px"':''}>${tn(t.n)}</text>`;
+ document.getElementById('zoom').innerHTML=h;
+}
+function show(){
+ const h=location.hash.slice(1),me=document.getElementById('me');
+ const mm=h.match(/^m(\d+)(?:-(\d+))?$/),pp=ROSTER.find(r=>r.id===h);
+ let m=0,s=0;
+ if(mm){m=+mm[1];s=mm[2]?+mm[2]:0}
+ if(pp){m=pp.m;s=pp.s}
+ const t=TABLES.find(o=>o.n===m);
+ if(!t){m=0;s=0}
+ draw(m,s);
+ const zs=document.getElementById('zoom');
+ if(pp&&!t){
+  document.getElementById('meT').textContent=pp.n+' 선생님';
+  document.getElementById('meD').textContent=pp.r+'. 반갑습니다! 아래에서 오늘 순서를 확인해 주세요.';
+  zs.style.display='none';me.classList.add('on');
+ }else if(t){
+  const r=s&&who(m,s);
+  zs.style.display='';
+  document.getElementById('meT').textContent=(r?r.n+' 선생님 · ':'')+tn(m)+(s?`${TABLES.find(o=>o.n===m).label?' ·':''} ${s}번 자리`:'');
+  document.getElementById('meD').textContent=(r?r.r+(r.new?' · 신입교사, 환영합니다!':'')+' · ':'')+pos(t)+(s?`입니다. 강대상을 마주 보는 맨 아래 좌석이 1번${t.label?'':'(마을장 자리)'}이고 시계방향으로 번호가 이어집니다.`:'입니다.');
+  zoomDraw(t,s);
+  me.classList.add('on');
+ }else me.classList.remove('on');
+ list(m,s);
+}
+
+function list(m,s){
+ document.getElementById('list').innerHTML=TABLES.map(t=>{
+  const ppl=ROSTER.filter(r=>r.m===t.n).sort((a,b)=>a.s-b.s);
+  const body=ppl.length?`<ol>${ppl.map(r=>`<li value="${r.s}" class="${m===t.n&&s===r.s?'hot':''}"><a href="#${r.id}">${esc(r.n)}</a> <small>${esc(r.r)}</small>${r.new?' <i>신입</i>':''}</li>`).join('')}</ol>`
+   :`<ol><li style="list-style:none;margin-left:-1.4em">명단 준비 중</li></ol>`;
+  return `<div class="card${m===t.n?' hot':''}"><h3>${tn(t.n)}</h3>${body}</div>`}).join('')+(()=>{const tm=ROSTER.filter(r=>!r.m);return tm.length?`<div class="card"><h3>사역팀</h3><ul>${tm.map(r=>`<li><a href="#${r.id}">${esc(r.n)}</a> <small>${esc(r.r)}</small>${r.new?' <i>신입</i>':''}</li>`).join('')}</ul></div>`:''})();
+}
+
+const q=document.getElementById('q'),hits=document.getElementById('hits');
+q.addEventListener('input',()=>{
+ const v=q.value.trim();
+ const f=v?ROSTER.filter(r=>r.n.includes(v)):[];
+ const one=f.length===1?f[0]:f.find(r=>r.n===v);
+ if(one&&location.hash!=='#'+one.id){history.replaceState(null,'','#'+one.id);show()}
+ hits.innerHTML=v&&!f.length?`<span class="note">${ROSTER.length?'찾는 이름이 없습니다.':'아직 명단이 등록되지 않았습니다.'}</span>`
+  :f.map(r=>`<a href="#${r.id}">${esc(r.n)} · ${r.m?tn(r.m)+' '+r.s+'번':esc(r.r)}</a>`).join('');
+});
+document.getElementById('clr').addEventListener('click',()=>{q.value='';hits.innerHTML='';history.replaceState(null,'',location.pathname+location.search);show()});
+document.getElementById('toProg').addEventListener('click',()=>document.getElementById('prog-sec').scrollIntoView({behavior:'smooth'}));
+addEventListener('hashchange',()=>{show();scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('foot').textContent=`테이블 ${TABLES.length}개 · 마을 교사 ${ROSTER.filter(r=>r.m<10).length}명 · 팀장석 ${ROSTER.filter(r=>r.m>9).length}명. 마을장이 강대상을 마주 보는 1번 자리에 앉고, 반 순서대로 시계방향으로 앉습니다.`;
+const fm=(h,d)=>{const[a,b]=h.split(':').map(Number),x=a*60+b+d;return `${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`};
+document.getElementById('prog').innerHTML=PROG.map(r=>`<li><time>${r[3]?r[0]+'–'+fm(r[0],r[3]):r[0]}</time><b>${esc(r[1])}</b><span>${esc(r[2])}</span><em style="width:${r[3]?Math.max(4,r[3]/47*100):0}%"></em></li>`).join('');
+show();
+}
+</script>
+</body>
+</html>
